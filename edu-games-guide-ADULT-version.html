@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Educational Games</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Edu Games">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #f8f4ea; --cream-deep: #ede4ce;
+    --navy: #1e3a5f; --navy-deep: #0f2944;
+    --harbor: #4a90b8; --harbor-light: #b0d4e6;
+    --signal-red: #c73e3a; --brass: #d4a857;
+    --success: #2d7a4f;
+    --ink: #15263b; --ink-soft: #4a6580;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--cream); color: var(--ink);
+    font-size: 17px; line-height: 1.55;
+    -webkit-overflow-scrolling: touch; min-height: 100vh;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif; line-height:1.15;}
+  h1{font-size:clamp(2rem, 5vw, 3rem); font-weight:800; color: var(--cream);}
+  h2{font-size:1.7rem; font-weight:700; color: var(--navy); margin: 1.5rem 0 1rem;}
+  h3{font-size:1.35rem; font-weight:700;}
+  h4{font-size:1rem; font-weight:700; color: var(--navy); margin: 0.8rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.06em;}
+  p{margin: 0 0 0.85em 0;}
+  .top-banner{
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    padding: 2.5rem 1.5rem 2rem; text-align: center;
+  }
+  .sub{color: var(--harbor-light); font-family:'Fraunces', serif; font-style: italic;}
+  main{max-width: 900px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem;}
+  .intro{
+    background: var(--cream-deep); border-left: 5px solid var(--brass);
+    padding: 1.2rem 1.3rem; border-radius: 10px; margin-bottom: 1.5rem;
+  }
+  .game-card{
+    background: white; border-radius: 18px; padding: 1.5rem 1.4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+  }
+  .game-head{display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem;}
+  .game-icon{
+    width: 64px; height: 64px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: white; font-weight: 800;
+  }
+  .game-title-block{flex: 1;}
+  .game-name{font-size: 1.4rem; font-weight: 800;}
+  .game-subtitle{font-size: 0.92rem; color: var(--ink-soft); margin-top: 2px;}
+  .game-meta{
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem;
+  }
+  .pill{
+    background: var(--cream-deep); border-radius: 999px;
+    padding: 0.3rem 0.8rem; font-size: 0.82rem; font-weight: 600;
+  }
+  .pill.warn{background: #ffe9a3; color: #7a5a00;}
+  .pill.info{background: var(--harbor-light); color: var(--navy-deep);}
+  .pill.success{background: #d6f0df; color: #1e5a37;}
+  .level{
+    background: var(--cream); border-radius: 12px;
+    padding: 0.9rem 1rem; margin-bottom: 0.7rem;
+  }
+  .level-tag{
+    display: inline-block;
+    background: var(--navy); color: var(--cream);
+    border-radius: 999px; padding: 0.2rem 0.7rem;
+    font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .level.advanced .level-tag{background: var(--brass);}
+  .level ul{margin-left: 1.2rem; margin-top: 0.3rem; font-size: 0.95rem;}
+  .level li{margin-bottom: 0.3rem;}
+  .social-story{
+    background: linear-gradient(135deg, #fff5e0, #ffe9b8);
+    border-left: 5px solid var(--brass);
+    padding: 0.9rem 1rem; border-radius: 10px;
+    margin: 0.7rem 0;
+    font-style: italic;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .social-story h4{margin-top:0; font-style: normal;}
+  .needed-list{
+    margin: 0.5rem 0; padding: 0; list-style: none;
+  }
+  .needed-list li{
+    padding: 0.3rem 0; padding-left: 1.5em; position: relative;
+    font-size: 0.95rem;
+  }
+  .needed-list li::before{
+    content: '✓'; color: var(--success); font-weight: 800;
+    position: absolute; left: 0; top: 0.3rem;
+  }
+  .launch-row{display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem;}
+  .launch-btn{
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, var(--harbor), var(--navy));
+    color: white; text-decoration: none;
+    padding: 0.75rem 1.2rem; border-radius: 10px;
+    font-weight: 700; font-size: 0.95rem;
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .launch-btn.outline{background: white; color: var(--navy); border: 2px solid var(--navy);}
+  .launch-btn.warn{background: linear-gradient(135deg, var(--signal-red), #7a1f1d);}
+  footer{text-align: center; padding: 2rem 1rem; color: var(--ink-soft); font-family:'Fraunces', serif; font-style: italic;}
+
+
+.parents-section{
+  max-width: 720px; margin: 3rem auto 0;
+  padding: 2rem 1.2rem 3rem;
+  border-top: 4px double var(--cream-deep);
+}
+.parents-banner{
+  background: linear-gradient(135deg, var(--brass), #a37e3a);
+  color: white;
+  border-radius: 16px;
+  padding: 1.5rem 1.3rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.parents-banner h2{color: white; margin: 0 0 0.3rem 0; font-size: 1.6rem;}
+.parents-banner p{margin: 0; font-family: 'Fraunces', serif; font-style: italic; opacity: 0.92;}
+.parents-section h2{font-size: 1.5rem; margin: 1.6rem 0 0.7rem; color: var(--navy);}
+.parents-section h3{font-size: 1.2rem; margin: 1.2rem 0 0.5rem; color: var(--ink);}
+.parents-section p{margin-bottom: 0.85em; font-size: 0.97rem;}
+.parents-section ul{margin-left: 1.5rem; margin-bottom: 0.85em; font-size: 0.97rem;}
+.parents-section ul ul{margin-top: 0.4em; margin-bottom: 0.2em;}
+.parents-section li{margin-bottom: 0.35em;}
+.parents-section strong{color: var(--navy-deep);}
+
+</style>
+</head>
+<body>
+<header class="top-banner">
+  <h1>🎮 Educational Games</h1>
+  <p class="sub">Games that teach. Time-limited. Built for learning, not just for screens.</p>
+</header>
+<main>
+  <div class="intro">
+    <h3 style="margin-bottom: 0.5rem">How to use this page</h3>
+    <p style="margin-bottom: 0.4rem">Each game has two play levels: <strong>Just Starting</strong> (your turn / my turn, open the box together) and <strong>Going Solo</strong> (independent play with goals).</p>
+    <p style="margin-bottom: 0.4rem"><strong>Always set the Time Manager first.</strong> Pick the time before tapping any game.</p>
+    <p>Some games need a subscription or an adult to set up. Those have a yellow tag.</p>
+  </div>
+
+  <!-- OSMO -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #f5a623, #d97706)">O</div>
+      <div class="game-title-block">
+        <div class="game-name">OSMO</div>
+        <div class="game-subtitle">Tangible puzzles + iPad — physical pieces become part of the game</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill success">Materials owned</span>
+      <span class="pill info">Math · Spelling · Drawing · Creativity</span>
+      <span class="pill info">Ages 3-12</span>
+      <span class="pill info">Best: 20-30 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>OSMO base (the red reflector that clips to the iPad)</li>
+      <li>The kit(s) you'd like to play with — Numbers, Words, Tangram, Masterpiece, Coding, etc.</li>
+      <li>Clear table space in front of the iPad</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Set up together.</strong> Open the OSMO base. Clip it to the iPad. Open the app.</li>
+        <li><strong>Pick a kit together.</strong> Tap the tile that matches your tiles.</li>
+        <li><strong>My turn / your turn.</strong> Grownup plays one round so you see how. Then you try.</li>
+        <li><strong>Solve one puzzle.</strong> Use the tiles. The iPad will react when you're right.</li>
+        <li><strong>High five and stop.</strong> One puzzle is plenty for the first time.</li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Pick your kit and game.</strong> Open the OSMO app, pick what to play.</li>
+        <li><strong>Solve at your own pace.</strong> Use the tiles. Try harder levels.</li>
+        <li><strong>Hit a wall?</strong> Skip the puzzle and try a different one — that's allowed.</li>
+        <li><strong>Time's up = stop.</strong> When the timer rings, save and close.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>OSMO is a game that uses REAL pieces, not just buttons on a screen. The iPad watches the pieces with its camera. When I move a piece, the iPad sees it and reacts. It's like the iPad and I are playing together with the same toys.</p>
+      <p>When I'm done, I put the pieces back in the box and put the base away. That keeps everything ready for next time.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://apps.apple.com/app/osmo-coding-awbie/id1106149065" target="_blank" rel="noopener">▶ Open OSMO (App Store)</a>
+    </div>
+  </div>
+
+  <!-- Prodigy Math -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #6a3093, #a044ff)">P</div>
+      <div class="game-title-block">
+        <div class="game-name">Prodigy Math</div>
+        <div class="game-subtitle">Wizard adventure — cast spells by solving math problems</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">Optional subscription</span>
+      <span class="pill info">Math (grade-aligned)</span>
+      <span class="pill info">Ages 6-14</span>
+      <span class="pill info">Best: 20-30 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>Prodigy account (free)</li>
+      <li>Email/parent setup to choose grade level</li>
+      <li>The boys can play without a subscription, but the game will advertise the paid version</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Make the character together.</strong> Pick clothes, hair, pet. This is the fun part.</li>
+        <li><strong>Walk through one battle.</strong> The screen will show a math problem — you solve it, your wizard casts a spell.</li>
+        <li><strong>Grownup helps with the math.</strong> First few times. Say the steps out loud.</li>
+        <li><strong>Beat one monster. Celebrate. Stop.</strong></li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Open Prodigy.</strong> Sign in. Pick up where you left off.</li>
+        <li><strong>Battle, explore, level up.</strong> Solve problems to defeat monsters and earn rewards.</li>
+        <li><strong>Stuck on a problem?</strong> Use the in-game hints. They're meant to help.</li>
+        <li><strong>Save and exit when the timer rings.</strong> Prodigy saves automatically.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Prodigy is a math game that's also a wizard adventure. To do magic in the game, I have to solve math problems. The harder the problem, the stronger the spell. I get points for being right, and the game gets a little harder as I get better. The math is real math — what I learn here helps me at school too.</p>
+      <p>Some things in the game are for "Members" only. That's a subscription Daddy and Mommy can choose to buy or not. It's okay to play without it. The free version still has a lot.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://www.prodigygame.com/" target="_blank" rel="noopener">▶ Open Prodigy</a>
+      <a class="launch-btn outline" href="https://apps.apple.com/app/prodigy-math-kids-game/id1010220094" target="_blank" rel="noopener">App Store</a>
+    </div>
+  </div>
+
+  <!-- Scribblenauts -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #d9263d, #8a1424)">S</div>
+      <div class="game-title-block">
+        <div class="game-name">Scribblenauts: Mega Pack</div>
+        <div class="game-subtitle">Type any word — that thing appears. Solve puzzles with creativity.</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">One-time purchase</span>
+      <span class="pill info">Spelling · Problem-solving · Flexible thinking</span>
+      <span class="pill info">Ages 7+</span>
+      <span class="pill info">Best: 30-45 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>Scribblenauts: Mega Pack (one-time download, available on Switch, iOS, PC)</li>
+      <li>Reading skills (typing words to summon things)</li>
+      <li>A puzzle to solve in the game — each level gives you one</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Open the first level together.</strong> Read the puzzle out loud.</li>
+        <li><strong>Type one simple word.</strong> Like "ladder" or "bird." See what happens.</li>
+        <li><strong>Try different words.</strong> "Big cat" — different from "cat." Adjectives change things!</li>
+        <li><strong>Solve it your way.</strong> There's no one right answer.</li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Pick a level you haven't beaten.</strong> Read the puzzle.</li>
+        <li><strong>Think weird.</strong> The wackier the word, the more fun. "Time machine," "robot dog," "rainbow snake."</li>
+        <li><strong>Stuck?</strong> Try a different approach completely. The game rewards creativity.</li>
+        <li><strong>Save before time's up.</strong></li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Scribblenauts is a word game. The game gives me a puzzle — "help the cat get to the tree" — and I type any word I want, and that thing appears in the game. A ladder? A trampoline? A jetpack for the cat? All of them work.</p>
+      <p>This game wants me to be creative. There's no "wrong" answer. If my first idea doesn't work, I try another. That's not failure — that's the whole point.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://apps.apple.com/app/scribblenauts/id408092223" target="_blank" rel="noopener">▶ App Store</a>
+    </div>
+  </div>
+
+  <!-- Animal Jam -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #2da94f, #1a6630)">A</div>
+      <div class="game-title-block">
+        <div class="game-name">Animal Jam</div>
+        <div class="game-subtitle">National Geographic — explore as an animal, learn about nature</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">Online — has chat with other players</span>
+      <span class="pill info">Science · Nature · Animal facts</span>
+      <span class="pill info">Ages 7+</span>
+      <span class="pill info">Best: 30-45 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>An Animal Jam account (parent-supervised setup recommended)</li>
+      <li>Important: <strong>this game has online chat with other players.</strong> Parents should set up chat filters in account settings → check the "Restricted Chat" mode, which limits messages to pre-approved phrases.</li>
+      <li>iPad or web browser</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Set up the account WITH a grownup.</strong> Pick the animal, the name, the den.</li>
+        <li><strong>Turn on safe chat (restricted mode).</strong> Account settings → "Restricted Chat" — only pre-approved phrases.</li>
+        <li><strong>Explore one area together.</strong> The grownup walks you through what's where.</li>
+        <li><strong>One mini-game, then stop.</strong></li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Play mini-games.</strong> Each one teaches something — animal facts, geography, ecosystems.</li>
+        <li><strong>Decorate your den.</strong> Like animal-themed Minecraft.</li>
+        <li><strong>If a stranger sends a message, tell a grownup.</strong> Don't reply.</li>
+        <li><strong>Stop when the timer rings.</strong> Log out so no one can use your account.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Animal Jam is a game where I am an animal, and I explore a world full of forests, oceans, deserts. Other kids around the world play too — I can see their animals running around.</p>
+      <p>Some of those kids might want to chat. <strong>I only chat in safe mode</strong> — that means I can only pick from words the game already wrote. I never type my real name, where I live, or anything private. If someone tries to ask me weird stuff, I tell Mommy or Daddy right away. That's not tattling — that's being smart and safe.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn warn" href="https://www.animaljam.com/" target="_blank" rel="noopener">▶ Open Animal Jam (set up with grownup)</a>
+    </div>
+  </div>
+
+  <!-- Kerbal Space Program -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #2c3e50, #0f1c2e)">K</div>
+      <div class="game-title-block">
+        <div class="game-name">Kerbal Space Program</div>
+        <div class="game-subtitle">Build rockets. Try to fly them. Often fail spectacularly. Learn physics.</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">Best on PC/laptop (not iPad)</span>
+      <span class="pill info">Physics · Engineering · Persistence · Space</span>
+      <span class="pill info">Ages 9+</span>
+      <span class="pill info">Best: 30-60 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>Kerbal Space Program (PC, Mac, or console — not really for iPad)</li>
+      <li>Patience — your first 10 rockets will explode. That's the game.</li>
+      <li>An adult nearby for the first few sessions to help with building basics</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Watch a 5-minute intro video first.</strong> See what a rocket looks like.</li>
+        <li><strong>Build a small rocket together.</strong> Pod + fuel + engine = simplest rocket.</li>
+        <li><strong>Launch.</strong> It will probably explode or fall over. That's fine.</li>
+        <li><strong>Build a new one.</strong> What did you learn? Try fixing one thing.</li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Pick a mission.</strong> Get to orbit. Land on the Mun (their version of the moon). Build a base.</li>
+        <li><strong>Design, test, iterate.</strong> Most rockets fail. Each failure teaches something.</li>
+        <li><strong>YouTube help is welcome.</strong> Watching tutorials is part of how this game is played.</li>
+        <li><strong>Save your progress.</strong> Long missions can take many sessions.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Kerbal Space Program is the game where I design real rockets and try to fly them to space. It uses real physics — that means rockets that don't have enough fuel won't make it, and rockets that aren't built strong enough will fall apart.</p>
+      <p>The most important thing about this game: <strong>my rockets WILL crash and explode</strong>, sometimes a lot. That's not a bad thing. Real scientists at NASA crash rockets too — it's how we figure out what works. Each crash teaches me something. By rocket #20, I'll be making rockets that fly.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://www.kerbalspaceprogram.com/" target="_blank" rel="noopener">▶ Kerbal website</a>
+      <a class="launch-btn outline" href="https://www.youtube.com/results?search_query=kerbal+space+program+beginner+tutorial" target="_blank" rel="noopener">Beginner tutorials</a>
+    </div>
+  </div>
+
+  <!-- Minecraft Education (workaround) -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #62a347, #2c5e1f)">M</div>
+      <div class="game-title-block">
+        <div class="game-name">Minecraft (Education-Style)</div>
+        <div class="game-subtitle">Standard Minecraft, used with learning intent</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">Education Edition requires a school account</span>
+      <span class="pill info">Geometry · Reading · Coding · Creativity</span>
+      <span class="pill info">Ages 6+</span>
+      <span class="pill info">Best: 45-60 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>Minecraft (the regular Bedrock version on iPad works)</li>
+      <li>Note: Education Edition is gated to school/teacher accounts — but you can use the regular version with learning-focused activities</li>
+      <li>Optional: a printed-out "build the alphabet" or "build a famous landmark" challenge sheet</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting (with learning twist)</div>
+      <ul>
+        <li><strong>Creative mode only at first.</strong> Less stress, no monsters.</li>
+        <li><strong>Build something specific.</strong> Letters of your name. A simple house. The American flag.</li>
+        <li><strong>Take a screenshot when you're done.</strong> Show Mommy/Daddy.</li>
+        <li><strong>Read out the materials you used.</strong> "Stone, glass, oak wood."</li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo (with learning challenges)</div>
+      <ul>
+        <li><strong>Pick a learning challenge.</strong> Build a working pixel-art clock. Recreate Boston's skyline. Build a maze with redstone.</li>
+        <li><strong>Read in-game books.</strong> Yes, Minecraft has books. Some are puzzle-solving guides.</li>
+        <li><strong>Try the Coding worlds.</strong> Free downloadable maps teach loops, conditionals, etc.</li>
+        <li><strong>Survival mode can wait.</strong> Creative + learning challenges first.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Minecraft is a building game. I have unlimited blocks (in creative mode) and I can build anything — a house, a castle, my school, a giant version of my name. The world is mine.</p>
+      <p>Mommy and I sometimes do learning challenges in Minecraft. Building the alphabet teaches me letters. Building a flag teaches me geometry. Building a city teaches me planning. Minecraft can be a school in disguise — fun first, learning while I play.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://apps.apple.com/app/minecraft/id479516143" target="_blank" rel="noopener">▶ App Store</a>
+      <a class="launch-btn outline" href="https://education.minecraft.com/en-us" target="_blank" rel="noopener">Education Edition info</a>
+    </div>
+  </div>
+
+  <!-- Universe Sandbox -->
+  <div class="game-card">
+    <div class="game-head">
+      <div class="game-icon" style="background: linear-gradient(135deg, #1a1a3e, #4a1a7a)">U</div>
+      <div class="game-title-block">
+        <div class="game-name">Universe Sandbox</div>
+        <div class="game-subtitle">Simulate planets, stars, galaxies. Crash worlds together.</div>
+      </div>
+    </div>
+    <div class="game-meta">
+      <span class="pill warn">PC/Mac only (not iPad)</span>
+      <span class="pill info">Astronomy · Physics · Space</span>
+      <span class="pill info">Ages 8+ with adult intro</span>
+      <span class="pill info">Best: 20-30 min sessions</span>
+    </div>
+    <h4>What you need</h4>
+    <ul class="needed-list">
+      <li>Universe Sandbox (Steam, on PC/Mac)</li>
+      <li>Adult to introduce the controls</li>
+      <li>A sense of wonder — this game is about the scale of space</li>
+    </ul>
+    <div class="level">
+      <div class="level-tag">Just Starting</div>
+      <ul>
+        <li><strong>Open the Solar System preset.</strong> Watch the planets orbit.</li>
+        <li><strong>Speed up time.</strong> Days turn into years. Planets blur around the sun.</li>
+        <li><strong>Crash two planets together.</strong> Drag one into the other. Watch what happens.</li>
+        <li><strong>Pick a planet and rename it.</strong> "Alexander-World." That's now in the simulation.</li>
+      </ul>
+    </div>
+    <div class="level advanced">
+      <div class="level-tag">Going Solo</div>
+      <ul>
+        <li><strong>Try the "Solar System" experiments.</strong> What if Earth had two moons? Try it.</li>
+        <li><strong>Simulate a black hole.</strong> Build one, watch it warp space.</li>
+        <li><strong>Make your own solar system.</strong> Star + planets + moons. Try to make it stable.</li>
+        <li><strong>Watch what real physicists do.</strong> YouTube has hours of Universe Sandbox experiments.</li>
+      </ul>
+    </div>
+    <div class="social-story">
+      <h4>What this game is</h4>
+      <p>Universe Sandbox is a simulation — the computer pretends to be the whole universe, with real physics. I can make planets, smash them together, add a sun, make a black hole, speed up time to watch a star die.</p>
+      <p>Nothing in this game is "wrong." I'm a scientist running experiments. Sometimes the experiments are wild (what if Jupiter became a sun?) and sometimes they're careful (could life live on Mars if I gave it more atmosphere?). Both are good science.</p>
+    </div>
+    <div class="launch-row">
+      <a class="launch-btn" href="https://universesandbox.com/" target="_blank" rel="noopener">▶ Universe Sandbox website</a>
+    </div>
+  </div>
+
+  <h2>Final reminders</h2>
+  <div class="intro">
+    <ul style="margin-left: 1.2rem">
+      <li><strong>Timer first, then game.</strong> Open the Time Manager BEFORE you open the game. Pick the time. Start it.</li>
+      <li><strong>Online games = supervised setup.</strong> Animal Jam, Minecraft multiplayer — grownup helps configure safety settings before first play.</li>
+      <li><strong>Stop when the timer says stop.</strong> Save the game. Close the app. Stand up. Drink water.</li>
+      <li><strong>Tell a grownup if anything weird happens.</strong> Strange messages, scary content, anything that doesn't feel right. Not tattling — being smart.</li>
+    </ul>
+  </div>
+</main>
+
+<section class="parents-section">
+  <div class="parents-banner">
+    <h2>💡 For Parents</h2>
+    <p>Background, subscription decisions, and supervision notes per game.</p>
+  </div>
+
+  <h2>The general principle</h2>
+  <p>Educational games are a real tool, not a "less guilty screen time" rebrand. The boys can learn math, geography, physics, spelling, and creativity through these — but the games still need limits, supervision early on, and adult attention to the content. None of these are autopilot-safe.</p>
+
+  <h2>OSMO — fully owned, ready to use</h2>
+  <p>You own the kits already. Setup is the only hurdle:</p>
+  <ul>
+    <li>The red reflector (the "base") clips over the iPad camera. It takes about 5 seconds to attach.</li>
+    <li>Each kit (Numbers, Words, Tangram, Masterpiece, Coding) is its own app on the iPad. Download them all in advance so you're not waiting on App Store downloads when they want to play.</li>
+    <li>Best for: math practice (Numbers), spelling (Words), creativity (Masterpiece — they draw what's on the iPad).</li>
+    <li>Time recommendation: 20-30 minute sessions. OSMO is hands-on so they tire of it appropriately.</li>
+    <li>Adult role: low after setup. They're competent on this independently.</li>
+  </ul>
+
+  <h2>Prodigy Math — subscription decision</h2>
+  <p>Free version is real. The subscription unlocks cosmetic items (clothes, pets, accessories) and a few math features. The boys will absolutely want it because the game advertises it inside the game.</p>
+  <p>Your call:</p>
+  <ul>
+    <li><strong>Skip the subscription:</strong> They can still progress, just with fewer cosmetic options. Some math features locked.</li>
+    <li><strong>Get the subscription:</strong> ~$8/month or ~$60/year. Some families find it's worth it for the engagement boost.</li>
+    <li><strong>Trial first:</strong> Free 7-day trial is common. Cancel before billing if it doesn't add value.</li>
+  </ul>
+  <p>Adult role: monitor difficulty calibration. Prodigy's auto-difficulty isn't perfect — if it's too easy or too hard, you can adjust in the parent dashboard (free with sign-up).</p>
+
+  <h2>Scribblenauts — one-time purchase, mostly hands-off</h2>
+  <p>Mega Pack is ~$20 one-time. Lots of content. Good for kids who can read at a 2nd-grade level or above (it requires typing nouns).</p>
+  <p>Adult role: low. This game has no online element, no purchases inside, no chat. Safe to leave them with.</p>
+
+  <h2>Animal Jam — online, requires supervision</h2>
+  <p><strong>This is the only game in the list with active online interaction.</strong> Pre-set the safety:</p>
+  <ul>
+    <li>Create the account WITH the boy. Use a screen name that doesn't reveal real info.</li>
+    <li>Set chat to <strong>Restricted Chat</strong> mode in Settings — only pre-approved phrases allowed.</li>
+    <li>Tell them: any stranger asking weird questions = come tell a grownup. Frame it as smart, not tattling.</li>
+    <li>Check in occasionally during the first few sessions. After they internalize the safe-chat boundary, you can step back.</li>
+  </ul>
+  <p>The content is genuinely good — National Geographic partnership shows. The risk is the chat with other kids, which Restricted Chat largely solves.</p>
+
+  <h2>Kerbal Space Program — high-engagement, frustration-tolerance required</h2>
+  <p>Kerbal is the most demanding of these games — and the most rewarding. Real physics. Rockets that explode. Genuine engineering thinking.</p>
+  <ul>
+    <li>Best on PC/Mac, not iPad. The mobile version exists but is limited.</li>
+    <li>The first 5-10 rockets will fail. That's the curriculum, not a bug.</li>
+    <li>Adult role: stay nearby for the first few sessions. Watch a beginner tutorial on YouTube WITH them.</li>
+    <li>For kids with low frustration tolerance, ease in with "Sandbox" mode (unlimited parts) before "Career" (mission-based).</li>
+  </ul>
+
+  <h2>Minecraft (Education-style workaround)</h2>
+  <p>Education Edition is gated to school accounts (or homeschool with a registered curriculum). Without that, use regular Minecraft with a learning frame:</p>
+  <ul>
+    <li>Creative mode only at first.</li>
+    <li>Give specific builds: alphabet letters, the Eiffel Tower, your home, a state.</li>
+    <li>Download free "education-flavored" maps from the in-game marketplace.</li>
+    <li>Avoid multiplayer servers entirely for younger kids — they're unsupervised online spaces.</li>
+  </ul>
+
+  <h2>Universe Sandbox — PC/Mac, lots of "wow"</h2>
+  <p>Steam game. ~$30. Best for kids 9+ with adult intro.</p>
+  <p>Less of a "play it for an hour" game, more of a "explore for 15 minutes and learn something" tool. The boys might prefer watching YouTube videos of other people's experiments rather than running their own at first.</p>
+
+  <h2>Pairing with the Time Manager</h2>
+  <p>Set the timer BEFORE opening any of these. Different recommended durations:</p>
+  <ul>
+    <li><strong>OSMO:</strong> 20-30 min. Hands-on, they self-pace.</li>
+    <li><strong>Prodigy:</strong> 20-30 min. Game has natural break points.</li>
+    <li><strong>Scribblenauts:</strong> 30-45 min. Puzzles take that long.</li>
+    <li><strong>Animal Jam:</strong> 30-45 min. Set a hard limit; the game is designed to keep them there longer.</li>
+    <li><strong>Kerbal:</strong> 45-60 min. Long build cycles need longer sessions.</li>
+    <li><strong>Minecraft:</strong> 30-45 min creative mode. Watch for excessive open-ended building that disrupts other parts of the day.</li>
+  </ul>
+
+  <h2>Red flags to watch for</h2>
+  <ul>
+    <li>Difficulty transitioning OUT of the game = sign the session was too long, or the game is too engaging for their regulation right now.</li>
+    <li>Asking for the game first thing in the morning = it's becoming the day's organizing structure. Pull back.</li>
+    <li>Excessive frustration during play = the game is too hard or they're tired. Pause, regroup.</li>
+    <li>Talking about in-game "friends" (Animal Jam) = check who they're chatting with, double-check Restricted Chat is on.</li>
+  </ul>
+</section>
+
+<footer>— Built with love for Alexander &amp; Nicolas —</footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
